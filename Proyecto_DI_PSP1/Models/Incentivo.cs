@@ -3,7 +3,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 using Microsoft.EntityFrameworkCore;
 
 namespace Proyecto_DI_PSP1.Models;
-
+//Tabla incentivos, guarda el resultado que devuelve la App 2, uno por asignación de mecánico a reparación.
 [Table("Incentivos")]
 [PrimaryKey(nameof(IdReparacion), nameof(IdMecanico))]
 public class Incentivo

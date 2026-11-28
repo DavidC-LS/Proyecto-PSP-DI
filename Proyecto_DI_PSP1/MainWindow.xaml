@@ -17,7 +17,11 @@
                 <MenuItem Header="_Modelo relacional" Click="MostrarModelo"/>
             </MenuItem>
         </Menu>
-        <TextBlock DockPanel.Dock="Top" Text="Gestión del taller" FontSize="26" FontWeight="SemiBold" Margin="0,12"/>
+        <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,12">
+            <Image Source="Logo.jpg" Height="44" Stretch="Uniform" Margin="0,0,12,0"/>
+            <TextBlock Text="Gestión del taller" FontSize="26"
+               FontWeight="SemiBold" VerticalAlignment="Center"/>
+        </StackPanel>
         <GroupBox DockPanel.Dock="Top" Header="Conexión MySQL" Margin="0,0,0,12">
             <StackPanel Orientation="Horizontal" Margin="8">
                 <Label Content="Servidor"/>

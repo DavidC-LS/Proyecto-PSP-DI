@@ -3,7 +3,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 using Microsoft.EntityFrameworkCore;
 
 namespace Proyecto_DI_PSP1.Models;
-
+//tabla intermedia N:M. Tiene clave compuesta y guarda horas trabajadas y coste por hora.
 [Table("Reparacion_Mecanico")]
 [PrimaryKey(nameof(IdReparacion), nameof(IdMecanico))]
 public class Trabajo

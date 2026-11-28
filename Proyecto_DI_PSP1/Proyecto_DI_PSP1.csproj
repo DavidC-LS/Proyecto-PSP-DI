@@ -1,4 +1,4 @@
-<Project Sdk="Microsoft.NET.Sdk">
+﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
@@ -7,6 +7,14 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <UseWPF>true</UseWPF>
   </PropertyGroup>
+
+  <ItemGroup>
+    <None Remove="Logo.jpg" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Page Remove="MainWindow.xaml" />
+  </ItemGroup>
 
   <ItemGroup>
     <PackageReference Include="Microsoft.EntityFrameworkCore" Version="9.0.21" />
@@ -24,5 +32,7 @@
   <ItemGroup>
     <Compile Include="../Comunicacion/PeticionIncentivo.cs" Link="Comunicacion/PeticionIncentivo.cs" />
     <Resource Include="../Modelo Relacional/Modelo Relacional.png" Link="ModeloRelacional.png" />
+    <resource Include="Logo.jpg" />
+    <page Include="MainWindow.xaml" />
   </ItemGroup>
 </Project>

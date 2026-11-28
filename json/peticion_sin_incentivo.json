@@ -1,0 +1,9 @@
+{
+  "IdPeticion": "5195d240-0c42-4a50-a7e2-4effbf6d51b7",
+  "IdMecanico": 2,
+  "IdReparacion": 16,
+  "HorasTrabajadas": 1.5,
+  "CosteHora": 35,
+  "EstadoReparacion": "En curso",
+  "EstadoFactura": "Pendiente"
+}

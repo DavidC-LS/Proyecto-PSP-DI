@@ -4,13 +4,47 @@
     "IdPeticion": "e2dd77d2-065c-4c7b-9474-8599c59364f1",
     "Operacion": "Calcular incentivo",
     "Estado": "Calculada",
-    "Detalle": "10 % de la mano de obra: 7,50 €",
+    "Detalle": "10 % de la mano de obra: 7,50 \u20AC",
     "ErrorTecnico": null,
     "Peticion": {
       "IdPeticion": "e2dd77d2-065c-4c7b-9474-8599c59364f1",
       "IdMecanico": 1,
       "IdReparacion": 15,
       "HorasTrabajadas": 2.5,
+      "CosteHora": 30,
+      "EstadoReparacion": "Finalizada",
+      "EstadoFactura": "Pagada"
+    }
+  },
+  {
+    "Fecha": "2026-11-28T17:02:38.9440513+01:00",
+    "IdPeticion": "5195d240-0c42-4a50-a7e2-4effbf6d51b7",
+    "Operacion": "Calcular incentivo",
+    "Estado": "Sin incentivo",
+    "Detalle": "La reparaci\u00F3n debe estar finalizada y pagada.",
+    "ErrorTecnico": null,
+    "Peticion": {
+      "IdPeticion": "5195d240-0c42-4a50-a7e2-4effbf6d51b7",
+      "IdMecanico": 2,
+      "IdReparacion": 16,
+      "HorasTrabajadas": 1.5,
+      "CosteHora": 35,
+      "EstadoReparacion": "En curso",
+      "EstadoFactura": "Pendiente"
+    }
+  },
+  {
+    "Fecha": "2026-11-28T17:02:38.9693988+01:00",
+    "IdPeticion": "b418eefd-5df4-43fb-a8a4-e383a92e6a20",
+    "Operacion": "Calcular incentivo",
+    "Estado": "Error de validaci\u00F3n",
+    "Detalle": "Revisa el identificador, las horas, el coste por hora y los estados.",
+    "ErrorTecnico": null,
+    "Peticion": {
+      "IdPeticion": "b418eefd-5df4-43fb-a8a4-e383a92e6a20",
+      "IdMecanico": 1,
+      "IdReparacion": 15,
+      "HorasTrabajadas": -1,
       "CosteHora": 30,
       "EstadoReparacion": "Finalizada",
       "EstadoFactura": "Pagada"

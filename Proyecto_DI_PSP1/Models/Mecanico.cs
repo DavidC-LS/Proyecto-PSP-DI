@@ -3,7 +3,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 using Microsoft.EntityFrameworkCore;
 
 namespace Proyecto_DI_PSP1.Models;
-
+//Tabla mecanicos
 [Table("Mecanicos")]
 public class Mecanico
 {

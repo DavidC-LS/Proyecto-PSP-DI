@@ -15,9 +15,11 @@ public partial class MainWindow : Window
         DataContext = taller;
     }
 
+    //	PasswordBox.Password no admite binding directo. El evento CambiarClave pasa la contraseña al ViewModel.
     private void CambiarClave(object sender, RoutedEventArgs e) =>
         taller.Clave = ((PasswordBox)sender).Password;
 
+    //MostrarModelo abre una ventana con la imagen del modelo relacional.
     private void MostrarModelo(object sender, RoutedEventArgs e)
     {
         var imagen = new Image

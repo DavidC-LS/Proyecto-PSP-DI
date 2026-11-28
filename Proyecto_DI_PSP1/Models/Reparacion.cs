@@ -3,7 +3,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 using Microsoft.EntityFrameworkCore;
 
 namespace Proyecto_DI_PSP1.Models;
-
+//Tabla reparaciones
 [Table("Reparaciones")]
 public class Reparacion
 {

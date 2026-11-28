@@ -4,6 +4,7 @@ using Proyecto_DI_PSP1.Models;
 
 namespace Proyecto_DI_PSP1.ViewModels;
 
+// CRUD genérico que recibe cómo abrir la BD, obtener la clave, validar, recargar tras guardar y mostrar mensajes.
 public class CrudViewModel<T>(Func<TallerContext> abrirContexto, Func<T, object[]> clave,
     Func<TallerContext, T, string?> validar, Action alGuardar, Action<string> informar)
     : ViewModelBase where T : class, new()
@@ -21,6 +22,8 @@ public class CrudViewModel<T>(Func<TallerContext> abrirContexto, Func<T, object[
             if (ReferenceEquals(seleccionado, value))
                 return;
             seleccionado = value;
+
+            // Copia la fila seleccionada al formulario para editarla sin modificar la fila del DataGrid.
             Formulario = value is null ? new T() : Copiar(value);
             AvisarCambio();
         }
@@ -40,8 +43,10 @@ public class CrudViewModel<T>(Func<TallerContext> abrirContexto, Func<T, object[
     public Comando Guardar => new(GuardarFila);
     public Comando Borrar => new(BorrarFila);
 
+    // Carga los datos en la colección Filas y limpia el formulario.
     public void Cargar(TallerContext db)
     {
+        // AsNoTracking carga los registros para mostrarlos sin que Entity Framework siga sus cambios.
         var datos = db.Set<T>().AsNoTracking().ToList();
         Seleccionado = null;
         Formulario = new T();
@@ -62,10 +67,12 @@ public class CrudViewModel<T>(Func<TallerContext> abrirContexto, Func<T, object[
                 return;
             }
 
+            // Si no hay fila seleccionada, se crea un registro nuevo.
             if (Seleccionado is null)
                 db.Add(Formulario);
             else
             {
+                // Comprueba que la clave primaria del registro no haya cambiado.
                 if (!clave(Seleccionado).SequenceEqual(clave(Formulario)))
                 {
                     informar("Para cambiar la asignación, crea una nueva y borra la anterior.");
@@ -74,6 +81,8 @@ public class CrudViewModel<T>(Func<TallerContext> abrirContexto, Func<T, object[
 
                 var fila = db.Set<T>().Find(clave(Seleccionado))
                     ?? throw new InvalidOperationException("El registro seleccionado ya no existe.");
+
+                // Copia los valores del formulario al registro que se va a actualizar en la BD.
                 db.Entry(fila).CurrentValues.SetValues(Formulario);
             }
 
@@ -95,6 +104,7 @@ public class CrudViewModel<T>(Func<TallerContext> abrirContexto, Func<T, object[
             return;
         }
 
+        // Pide confirmación porque ON DELETE CASCADE también puede borrar registros relacionados.
         if (System.Windows.MessageBox.Show("¿Borrar el registro y los datos relacionados en cascada?",
             "Confirmar borrado", System.Windows.MessageBoxButton.YesNo, System.Windows.MessageBoxImage.Question)
             != System.Windows.MessageBoxResult.Yes)
@@ -116,6 +126,7 @@ public class CrudViewModel<T>(Func<TallerContext> abrirContexto, Func<T, object[
         }
     }
 
+    // Crea una copia independiente del registro para editarla en el formulario.
     private T Copiar(T original)
     {
         using var db = abrirContexto();

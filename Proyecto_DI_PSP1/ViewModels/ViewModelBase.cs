@@ -14,10 +14,12 @@ public abstract class ViewModelBase : INotifyPropertyChanged
         PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propiedad));
 }
 
+//Comando implementa Icommand para que los botones del XAML ejecuten acciones del ViewModel.
 public class Comando(Action ejecutar) : ICommand
 {
     public event EventHandler? CanExecuteChanged { add { } remove { } }
 
+    //Siempre se puede ejecutar
     public bool CanExecute(object? parameter) => true;
 
     public void Execute(object? parameter) => ejecutar();
